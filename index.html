@@ -27,15 +27,75 @@
     padding: 4rem 1.5rem 3rem;
   }
   h1 {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
     font-size: 2.4rem;
     margin: 0 0 .25rem;
     letter-spacing: .02em;
+    color: #2F4156;
   }
-  h1 .bit { color: var(--accent); }
+  h1 .logo {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+  }
+  h1 .bit { color: #0891B2; }
   .tagline {
     color: var(--muted);
     font-size: 1.15rem;
-    margin: 0 0 2.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .release-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem 1rem;
+    padding: .65rem 1rem;
+    margin: 0 0 2rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #f6f8fa;
+    font-size: .92rem;
+  }
+  .release-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .65rem;
+  }
+  .release-badge {
+    display: inline-block;
+    background: #ddf4ff;
+    color: var(--accent);
+    border: 1px solid #54aeff66;
+    border-radius: 999px;
+    padding: .08rem .55rem;
+    font-size: .8rem;
+    font-weight: 600;
+  }
+  .release-meta {
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  .release-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    font-size: .88rem;
+  }
+  .release-download {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: .3rem .75rem;
+    font-weight: 500;
+  }
+  .release-download:hover {
+    opacity: .9;
+    text-decoration: none;
   }
   h2 {
     font-size: 1.15rem;
@@ -121,8 +181,18 @@
 </head>
 <body>
 <main>
-  <h1><span class="bit">Bit</span>ferry</h1>
+  <h1><img src="bitferry.svg" alt="" class="logo" width="44" height="44"><span><span class="bit">Bit</span>ferry</span></h1>
   <p class="tagline">File synchronization &amp; backup automation</p>
+
+  <aside class="release-banner" aria-label="Latest release">
+    <div class="release-info">
+      <span class="release-badge" id="release-version">Releases</span>
+      <span class="release-meta" id="release-meta">Prebuilt packages for Windows, Linux &amp; macOS</span>
+    </div>
+    <div class="release-actions" id="release-actions">
+      <a id="release-link" href="https://github.com/bitferry-dev/bitferry/releases/latest">View latest release &rarr;</a>
+    </div>
+  </aside>
 
   <p>
     Bitferry is a task-based file synchronization and backup automation tool built on top of
@@ -182,6 +252,94 @@
       dialog.showModal();
     });
   }
+
+  (async () => {
+    const REPO = 'bitferry-dev/bitferry';
+    const CACHE_KEY = 'bitferry_latest_release_v1';
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+
+    const versionEl = document.getElementById('release-version');
+    const metaEl = document.getElementById('release-meta');
+    const actionsEl = document.getElementById('release-actions');
+    if (!versionEl || !metaEl || !actionsEl) return;
+
+    function detectTarget() {
+      const ua = navigator.userAgent || '';
+      const arch = /arm64|aarch64/i.test(ua) ? 'arm64' : 'x64';
+      if (/Windows/i.test(ua)) return { key: 'windows-x64', label: 'Windows' };
+      if (/Macintosh|Mac OS X/i.test(ua)) return { key: 'macos-arm64', label: 'macOS' };
+      if (/Linux/i.test(ua)) return { key: `linux-${arch}`, label: `Linux (${arch})` };
+      return null;
+    }
+
+    function render(release) {
+      if (!release || !release.tag_name) return;
+      versionEl.textContent = release.tag_name;
+
+      const date = release.published_at
+        ? new Date(release.published_at).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          })
+        : '';
+      metaEl.textContent = date ? `Released ${date}` : 'Latest release';
+
+      const releaseUrl =
+        typeof release.html_url === 'string' && release.html_url.startsWith('https://')
+          ? release.html_url
+          : `https://github.com/${REPO}/releases/latest`;
+
+      actionsEl.textContent = '';
+
+      const target = detectTarget();
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const matched = target
+        ? assets.find(
+            (a) =>
+              typeof a.name === 'string' &&
+              a.name.includes(`-${target.key}.`) &&
+              typeof a.browser_download_url === 'string' &&
+              a.browser_download_url.startsWith('https://')
+          )
+        : null;
+
+      const notes = document.createElement('a');
+      notes.href = releaseUrl;
+      notes.textContent = matched ? 'Release notes' : 'View release & downloads \u2192';
+      actionsEl.appendChild(notes);
+
+      if (matched) {
+        const dl = document.createElement('a');
+        dl.className = 'release-download';
+        dl.href = matched.browser_download_url;
+        dl.textContent = `Download for ${target.label}`;
+        actionsEl.appendChild(dl);
+      }
+    }
+
+    try {
+      const cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Date.now() - parsed.ts < CACHE_TTL_MS && parsed.data) {
+          render(parsed.data);
+          return;
+        }
+      }
+
+      const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!res.ok) return;
+
+      const data = await res.json();
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+      render(data);
+    } catch {
+      // Keep static fallback link on network or rate-limit errors.
+    }
+  })();
 </script>
 </body>
 </html>
