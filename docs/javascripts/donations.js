@@ -1,5 +1,3 @@
-// Donation methods offered by the "Support Bitferry" popups.
-//
 // This is the only file to touch when a method is added or changed. The
 // landing page, the Support page and the popups all read it at runtime, and
 // the QR code and the copyable string are generated from the same `address`,
@@ -14,13 +12,12 @@
 //
 // The entries are offered in the order listed here.
 
-// TODO: replace the placeholder addresses with the real wallet addresses.
 window.BITFERRY_DONATIONS = [
   {
     id: "usdt",
     title: "USDT",
     network: "TRC-20",
-    address: "REPLACE-WITH-USDT-TRC20-ADDRESS",
+    address: "TLnrtUE9WaJYiWwKvGw1txe5mfBAaPmMJv",
     note: "Send USDT on the TRON network (TRC-20) only. Funds sent on another network will be lost.",
   },
 
@@ -28,16 +25,7 @@ window.BITFERRY_DONATIONS = [
     id: "usdt-ton",
     title: "USDT",
     network: "TON",
-    address: "REPLACE-WITH-USDT-TON-ADDRESS",
+    address: "UQALTn3SqhobZ_6J4xsQVQUcQ5-vdA31rJsqfOxXCJO4wtXB",
     note: "Send USDT on the TON network only. Funds sent on another network will be lost.",
   },
-
-  // Link entries open a page instead of showing an address, for example:
-  //
-  // {
-  //   id: "boosty",
-  //   title: "Boosty",
-  //   url: "https://boosty.to/bitferry",
-  //   note: "One-time or recurring donations with a bank card.",
-  // },
 ];

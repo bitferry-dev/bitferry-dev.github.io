@@ -9,13 +9,13 @@ Bitferry releases binary [packages](https://github.com/bitferry-dev/bitferry/rel
 
 === ":material-linux: Linux"
 
-    The Linux distributions `bitferry-*-linux-*.AppImage` are released in the [AppImage](https://appimage.org/) format.
+    The Linux packages `bitferry-{version}-linux-{arch}.AppImage` are released in the [AppImage](https://appimage.org/) format.
     The packages are completely self-contained: they bundle the required Java(FX) runtimes as well as Rclone and Restic executables.
 
     Once downloaded the AppImage files require execution privileges to be usable
 
     ```shell
-    chmod +x bitferry-*-linux-*.AppImage
+    chmod +x *.AppImage
     ```
 
     After making file executable the AppImage can be used as both command line and graphical application.

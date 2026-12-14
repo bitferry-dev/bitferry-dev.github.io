@@ -23,7 +23,7 @@ The quick reference of the task operations (the short aliases in parentheses):
 
 ## Encryption
 
-Passing the `-e`/`--encrypt` flag encrypts the destination with the password prompted interactively, providing the file/repository password-based end-to-end encryption needed once the storage leaves the site. The passwords are kept in the operating system keyring or in the per-volume vault.
+Passing the `-e`/`--encrypt` flag encrypts the destination with the password prompted interactively, providing the file/repository password-based end-to-end encryption needed once the storage leaves the site. The passwords are kept in the operating system keyring or in the vault of the volume hosting the unencrypted end, so portable or remote encrypted storage never carries the key.
 
 ## Service operations
 

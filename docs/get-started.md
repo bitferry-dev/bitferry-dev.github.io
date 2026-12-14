@@ -22,7 +22,7 @@ Choose how you want to run Bitferry:
 
     [:lucide-arrow-right: GUI quick start](get-started-gui.md)
 
--   :lucide-terminal:{ .lg .middle } **Command line (CLI)**
+-   :lucide-terminal:{ .lg .middle } **Command line interface (CLI)**
 
     ---
 
@@ -34,6 +34,6 @@ Choose how you want to run Bitferry:
 
 ## Where to go from here
 
+* [How it works](why-bitferry.md#how-it-works) - the volumes, the tasks and the backend tools
 * [Task operations](tasks.md) - the copy, update, replicate, equalize, backup and restore operations
 * [Command line reference](command-line.md) - the commands, the options and the exit statuses
-* [How it works](how-it-works.md) - the volumes, the tasks and the backend tools

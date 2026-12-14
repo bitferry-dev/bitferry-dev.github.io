@@ -88,14 +88,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: .3rem .75rem;
+  justify-content: space-between;
+  gap: .4rem 1rem;
   margin: .85em 0 0;
   padding: .4em .8em;
   font-size: .7rem;
   border: .05rem solid var(--md-default-fg-color--lightest);
   border-radius: .1rem;
   background-color: var(--md-default-bg-color);
+}
+
+.md-typeset .bf-release__info {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .6rem;
 }
 
 /* The badge is a link, so the rule has to outrank the theme's link color */
@@ -113,8 +120,52 @@
   background-color: var(--md-accent-fg-color);
 }
 
+.md-typeset .bf-release__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-left: auto;
+}
+
+.md-typeset .bf-release__actions .md-button {
+  margin: 0;
+  padding: .35em 1em;
+}
+
 .md-typeset .bf-release__notes {
   font-weight: 600;
+}
+
+/* Screenshot: clickable, opens full size */
+.md-typeset .bf-shot {
+  margin: 1.2em 0 0;
+}
+
+.md-typeset .bf-shot > p {
+  margin: 0;
+}
+
+.md-typeset .bf-shot__zoom {
+  display: block;
+  cursor: zoom-in;
+  border-radius: .2rem;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.md-typeset .bf-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .2rem;
+}
+
+.md-typeset .bf-shot figcaption {
+  margin-top: .8em;
+  text-align: center;
+  font-size: .64rem;
+  color: var(--md-default-fg-color--light);
 }
 
 /* ------------------------------------------------------------------ tables */

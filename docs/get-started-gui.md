@@ -22,7 +22,10 @@ Download the release package for your platform from the [releases](https://githu
 
     Launch `bitferry` from the Applications folder (opening the bundle starts the graphical frontend).
 
-[:lucide-image: Bitferry GUI](tasks.png){ .md-button .bf-shot__zoom data-alt="Bitferry GUI: the task management view" }
+<figure class="bf-shot" markdown>
+[![Bitferry GUI: the task management view](tasks.png){ width="1254" height="770" }](tasks.png){ .bf-shot__zoom title="Click to view full size" }
+<figcaption>The Bitferry GUI — the task management view. Click the picture to view it full size.</figcaption>
+</figure>
 
 ## Working with volumes and tasks
 
@@ -35,4 +38,4 @@ Download the release package for your platform from the [releases](https://githu
 
 * [CLI quick start](get-started-cli.md) - walk through the same workflow from the command line
 * [Task operations](tasks.md) - the copy, update, replicate, equalize, backup and restore operations
-* [How it works](how-it-works.md) - the volumes, the tasks and the backend tools
+* [How it works](why-bitferry.md#how-it-works) - the volumes, the tasks and the backend tools

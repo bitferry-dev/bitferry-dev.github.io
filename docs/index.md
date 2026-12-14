@@ -1,7 +1,7 @@
 ---
 # The browser tab title and the link preview title; the page header shows the short navigation title
 headline: Bitferry — file synchronization & backup automation
-description: Bitferry is a task-based file synchronization and backup automation tool built on top of Rclone and Restic. It memorizes the tasks and finds the data wherever the storages appear the next time.
+description: Keep your files backed up and in sync across your own drives—encrypted, offline-first, and without trusting a cloud provider.
 hide:
   - toc
   - path
@@ -21,23 +21,28 @@ hide:
 
 <div class="bf-hero__lead" markdown>
 
-Bitferry is a task-based file synchronization and backup automation tool built on top of [Rclone](https://rclone.org) and [Restic](https://restic.net). It memorizes the tasks and detects the proper source and destination locations wherever they are, so the tasks keep working no matter where the portable storage appears the next time - a different UNIX mount point or a different Windows drive letter.
+Keep your files backed up and in sync across your own drives—encrypted, offline-first, and without trusting a cloud provider.
 
 </div>
 
 <div class="bf-hero__actions" markdown>
 
+[:lucide-circle-help: Why bother?](why-bitferry.md){ .md-button .md-button }
 [:lucide-rocket: Get started](get-started.md){ .md-button .md-button--primary }
-[:lucide-download: Download](https://github.com/bitferry-dev/bitferry/releases/latest){ .md-button data-release-download }
 [:lucide-image: Screenshot](tasks.png){ .md-button .bf-shot__zoom data-alt="Bitferry GUI - the task management view" }
 [:lucide-heart: Support Bitferry](support.md){ .md-button data-donate }
 
 </div>
 
 <aside class="bf-release" aria-label="Latest release">
-  <a class="bf-release__badge" href="https://github.com/bitferry-dev/bitferry/releases/latest" data-release-tag>Releases</a>
-  <span class="bf-release__meta" data-release-meta>Prebuilt packages for Windows, Linux &amp; macOS</span>
-  <a class="bf-release__notes" href="https://github.com/bitferry-dev/bitferry/releases/latest" data-release-notes>All releases</a>
+  <span class="bf-release__info">
+    <a class="bf-release__badge" href="https://github.com/bitferry-dev/bitferry/releases/latest" data-release-tag>Releases</a>
+    <span class="bf-release__meta" data-release-meta>Prebuilt packages for Windows, Linux &amp; macOS</span>
+  </span>
+  <span class="bf-release__actions">
+    <a class="bf-release__notes" href="https://github.com/bitferry-dev/bitferry/releases/latest" data-release-notes>All releases</a>
+    <a class="md-button md-button--primary" href="https://github.com/bitferry-dev/bitferry/releases/latest" data-release-download>Download</a>
+  </span>
 </aside>
 
 </section>
@@ -50,39 +55,39 @@ Bitferry is a task-based file synchronization and backup automation tool built o
 
     ---
 
-    Memorize a task once; Bitferry keeps running it with the proper source and destination locations, wherever the storages appear the next time.
+    Define a task once; Bitferry memorizes the route and finds the right source and destination wherever your drives are mounted next.
 
--   :lucide-arrow-left-right:{ .lg .middle } **One way / two way synchronization**
+-   :lucide-arrow-left-right:{ .lg .middle } **One way / two way file synchronization**
 
     ---
 
-    Recursive directory copy, update, replicate and equalize operations on top of Rclone.
+    Recursive directory copy, update, replicate and equalize operations orchestrated on top of [Rclone](https://rclone.org).
 
     [:lucide-arrow-right: Task operations](tasks.md)
 
--   :lucide-history:{ .lg .middle } **Incremental backup**
+-   :lucide-history:{ .lg .middle } **Incremental file backup**
 
     ---
 
-    Directory backup with snapshotting and retention on top of Restic.
+    Deduplicated directory backups with point-in-time snapshots and retention orchestrated on top of [Restic](https://restic.net).
 
 -   :lucide-lock:{ .lg .middle } **End-to-end encryption**
 
     ---
 
-    File/repository password-based encryption, with the passwords kept in the operating system keyring or in the per-volume vault.
+    Client-side password encryption with keys kept in the OS keyring or your local unencrypted volume's vault—never on the portable drive.
 
--   :lucide-usb:{ .lg .middle } **Offline portable storage relay**
-
-    ---
-
-    USB flash drives, HDDs, SSDs etc. with the automatic media change detection.
-
--   :lucide-cloud:{ .lg .middle } **Online cloud storage relay**
+-   :lucide-usb:{ .lg .middle } **Offline-first portable relay**
 
     ---
 
-    An online cloud storage serving as a relay between the storages.
+    USB flash drives, HDDs, SSDs, and air-gapped disks with automatic media change detection. No cloud required.
+
+-   :lucide-cloud:{ .lg .middle } **Encrypted cloud relay**
+
+    ---
+
+    Optional online cloud storage serving as a relay—client-side encrypted if you ever use one.
 
 -   :lucide-terminal:{ .lg .middle } **Command line and graphical frontends**
 
@@ -102,18 +107,22 @@ Bitferry is a task-based file synchronization and backup automation tool built o
 
 ## What makes it different
 
-What makes Bitferry different from just running the backend tools directly is the way it tracks the data locations. Bitferry converts the full (absolute) endpoints' paths into volume-relative ones, which makes the data position-independent: the tasks keep working in spite of the volume location changes, a likely scenario with portable storage.
+* **Position-independent routes:** Unlike raw Rclone or Restic scripts tied to fixed paths, Bitferry converts absolute endpoint paths into volume-relative ones—so tasks keep working across changing UNIX mount points and Windows drive letters.
+* **Offline-first, zero telemetry:** No accounts, no servers, and no background network calls. It works completely air-gapped, and supports client-side encryption if you ever add a cloud relay.
+* **Open formats & zero lock-in:** Because Bitferry orchestrates standard [Restic](https://restic.net) repositories and [Rclone](https://rclone.org) `crypt` directories with BSD-licensed source code, your data stays recoverable with stock tools even without Bitferry.
 
 [:lucide-circle-help: Why Bitferry?](why-bitferry.md){ .md-button }
-[:lucide-info: How it works](how-it-works.md){ .md-button }
+[:lucide-info: How it works](why-bitferry.md#how-it-works){ .md-button }
 
 ## Use cases
 
 * Maintain an update-only files copy in a separate location on the same site
 
-* Maintain offline secure two way file synchronization between two offsites
+* Maintain offline, client-side encrypted two-way file synchronization between two offsites via a portable drive
 
-* Maintain an incremental files backup on a portable medium with multiple offsite copies of the repository
+* Maintain an incremental backup on a portable medium with multiple offsite mirrors
+
+[:lucide-workflow: Explore detailed use cases & diagrams](use-cases.md){ .md-button }
 
 ## Quick start
 
@@ -142,9 +151,9 @@ bitferry execute -v
 
     ---
 
-    The purpose, the volumes and the tasks behind Bitferry.
+    The purpose, volumes, tasks, and real-world workflows behind Bitferry.
 
-    [Why Bitferry?](why-bitferry.md) · [How it works](how-it-works.md)
+    [Why Bitferry?](why-bitferry.md) · [How it works](why-bitferry.md#how-it-works) · [Use cases](use-cases.md)
 
 -   :lucide-list-checks:{ .lg .middle } **Reference**
 

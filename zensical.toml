@@ -22,7 +22,7 @@ nav = [
   ] },
   { "Learn" = [
     { "Why Bitferry?" = "why-bitferry.md" },
-    { "How it works" = "how-it-works.md" },
+    { "Use cases" = "use-cases.md" },
     { "Task operations" = "tasks.md" },
     { "Command line" = "command-line.md" },
   ] },

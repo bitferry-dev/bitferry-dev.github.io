@@ -18,18 +18,6 @@ Pick a donation method below - it opens a popup with a QR code and the wallet ad
   <p>The donation methods are displayed with JavaScript, which seems to be disabled in your browser.</p>
 </noscript>
 
-## Report a bug or request a feature
-
-Bugs and feature requests are welcome at the [issue tracker](https://github.com/bitferry-dev/bitferry/issues).
-
-## Read the documentation
-
-The [Command line](command-line.md) page gives the overview of the commands and options. The full documentation resides in the built-in command line help: run `bitferry --help` and drill down into the subcommand help screens (e.g. `bitferry create task --help`) for the complete reference of the volume and task management options.
-
-## Credits
-
-The Bitferry builds upon [Mclone](https://github.com/okhlybov/mclone) project's basic ideas.
-
 ## Contact
 
 Oleg A. Khlybov &lt;<a href="mailto:fougas@mail.ru">fougas@mail.ru</a>&gt;
