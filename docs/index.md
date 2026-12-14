@@ -1,174 +1,177 @@
 ---
-icon: lucide/rocket
+# The browser tab title and the link preview title; the page header shows the short navigation title
+headline: Bitferry — file synchronization & backup automation
+description: Bitferry is a task-based file synchronization and backup automation tool built on top of Rclone and Restic. It memorizes the tasks and finds the data wherever the storages appear the next time.
+hide:
+  - toc
+  - path
 ---
 
-# Get started
+<p class="bf-motto"><em>Ein Backup ist kein Backup</em></p>
 
-For full documentation visit [zensical.org](https://zensical.org/docs/).
+<section class="bf-hero" markdown>
 
-## Commands
+<div class="bf-hero__brand">
+  <img class="bf-hero__logo" src="bitferry.svg" alt="Bitferry">
+  <h1 class="bf-hero__title">Bitferry</h1>
+</div>
 
-* [`zensical new`][new] - Create a new project
-* [`zensical serve`][serve] - Start local web server
-* [`zensical build`][build] - Build your site
+**File synchronization &amp; backup automation**
+{ .bf-hero__tagline }
 
-  [new]: https://zensical.org/docs/usage/new/
-  [serve]: https://zensical.org/docs/usage/preview/
-  [build]: https://zensical.org/docs/usage/build/
+<div class="bf-hero__lead" markdown>
 
-## Examples
+Bitferry is a task-based file synchronization and backup automation tool built on top of [Rclone](https://rclone.org) and [Restic](https://restic.net). It memorizes the tasks and detects the proper source and destination locations wherever they are, so the tasks keep working no matter where the portable storage appears the next time - a different UNIX mount point or a different Windows drive letter.
 
-### Admonitions
+</div>
 
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/)
+<div class="bf-hero__actions" markdown>
 
-!!! note
+[:lucide-rocket: Get started](get-started.md){ .md-button .md-button--primary }
+[:lucide-download: Download](https://github.com/bitferry-dev/bitferry/releases/latest){ .md-button data-release-download }
+[:lucide-image: Screenshot](tasks.png){ .md-button .bf-shot__zoom data-alt="Bitferry GUI - the task management view" }
+[:lucide-heart: Support Bitferry](support.md){ .md-button data-donate }
 
-    This is a **note** admonition. Use it to provide helpful information.
+</div>
 
-!!! warning
+<aside class="bf-release" aria-label="Latest release">
+  <a class="bf-release__badge" href="https://github.com/bitferry-dev/bitferry/releases/latest" data-release-tag>Releases</a>
+  <span class="bf-release__meta" data-release-meta>Prebuilt packages for Windows, Linux &amp; macOS</span>
+  <a class="bf-release__notes" href="https://github.com/bitferry-dev/bitferry/releases/latest" data-release-notes>All releases</a>
+</aside>
 
-    This is a **warning** admonition. Be careful!
+</section>
 
-### Details
+## Features
 
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/#collapsible-blocks)
+<div class="grid cards" markdown>
 
-??? info "Click to expand for more info"
+-   :lucide-list-checks:{ .lg .middle } **Task-based automation**
 
-    This content is hidden until you click to expand it.
-    Great for FAQs or long explanations.
+    ---
 
-## Code Blocks
+    Memorize a task once; Bitferry keeps running it with the proper source and destination locations, wherever the storages appear the next time.
 
-> Go to [documentation](https://zensical.org/docs/authoring/code-blocks/)
+-   :lucide-arrow-left-right:{ .lg .middle } **One way / two way synchronization**
 
-``` python hl_lines="2" title="Code blocks"
-def greet(name):
-    print(f"Hello, {name}!")  # (1)!
+    ---
 
+    Recursive directory copy, update, replicate and equalize operations on top of Rclone.
 
-greet("Python")
+    [:lucide-arrow-right: Task operations](tasks.md)
+
+-   :lucide-history:{ .lg .middle } **Incremental backup**
+
+    ---
+
+    Directory backup with snapshotting and retention on top of Restic.
+
+-   :lucide-lock:{ .lg .middle } **End-to-end encryption**
+
+    ---
+
+    File/repository password-based encryption, with the passwords kept in the operating system keyring or in the per-volume vault.
+
+-   :lucide-usb:{ .lg .middle } **Offline portable storage relay**
+
+    ---
+
+    USB flash drives, HDDs, SSDs etc. with the automatic media change detection.
+
+-   :lucide-cloud:{ .lg .middle } **Online cloud storage relay**
+
+    ---
+
+    An online cloud storage serving as a relay between the storages.
+
+-   :lucide-terminal:{ .lg .middle } **Command line and graphical frontends**
+
+    ---
+
+    Two frontends over the same core library.
+
+-   :lucide-monitor-smartphone:{ .lg .middle } **Multiplatform operation**
+
+    ---
+
+    Windows and UNIX, with the installers carrying their own Java runtime along with Rclone and Restic.
+
+    [:lucide-arrow-right: Installation](installation.md)
+
+</div>
+
+## What makes it different
+
+What makes Bitferry different from just running the backend tools directly is the way it tracks the data locations. Bitferry converts the full (absolute) endpoints' paths into volume-relative ones, which makes the data position-independent: the tasks keep working in spite of the volume location changes, a likely scenario with portable storage.
+
+[:lucide-circle-help: Why Bitferry?](why-bitferry.md){ .md-button }
+[:lucide-info: How it works](how-it-works.md){ .md-button }
+
+## Use cases
+
+* Maintain an update-only files copy in a separate location on the same site
+
+* Maintain offline secure two way file synchronization between two offsites
+
+* Maintain an incremental files backup on a portable medium with multiple offsite copies of the repository
+
+## Quick start
+
+```shell
+bitferry create volume /data
+bitferry create volume /mnt/usb-drive
+bitferry create task replicate /data /mnt/usb-drive/backup
+bitferry execute -v
 ```
 
-1.  > Go to [documentation](https://zensical.org/docs/authoring/code-blocks/#code-annotations)
+[:lucide-rocket: Read the Quick start](get-started.md){ .md-button }
 
-    Code annotations allow to attach notes to lines of code.
+## Documentation
 
-Code can also be highlighted inline: `#!python print("Hello, Python!")`.
+<div class="grid cards" markdown>
 
-## Content tabs
+-   :lucide-rocket:{ .lg .middle } **Get started**
 
-> Go to [documentation](https://zensical.org/docs/authoring/content-tabs/)
+    ---
 
-=== "Python"
+    Install the package, run the GUI and walk through the first task.
 
-    ``` python
-    print("Hello from Python!")
-    ```
+    [Quick start](get-started.md) · [Installation](installation.md)
 
-=== "Rust"
+-   :lucide-info:{ .lg .middle } **Learn how it works**
 
-    ``` rs
-    println!("Hello from Rust!");
-    ```
+    ---
 
-## Diagrams
+    The purpose, the volumes and the tasks behind Bitferry.
 
-> Go to [documentation](https://zensical.org/docs/authoring/diagrams/)
+    [Why Bitferry?](why-bitferry.md) · [How it works](how-it-works.md)
 
-``` mermaid
-graph LR
-  A[Start] --> B{Error?};
-  B -->|Yes| C[Hmm...];
-  C --> D[Debug];
-  D --> B;
-  B ---->|No| E[Yay!];
-```
+-   :lucide-list-checks:{ .lg .middle } **Reference**
 
-## Footnotes
+    ---
 
-> Go to [documentation](https://zensical.org/docs/authoring/footnotes/)
+    The task operations and the command line.
 
-Here's a sentence with a footnote.[^1]
+    [Task operations](tasks.md) · [Command line](command-line.md)
 
-Hover it, to see a tooltip.
+-   :lucide-heart:{ .lg .middle } **Support**
 
-[^1]: This is the footnote.
+    ---
 
+    Donate, report a bug, read the license.
 
-## Formatting
+    [Support Bitferry](support.md) · [License](license.md)
 
-> Go to [documentation](https://zensical.org/docs/authoring/formatting/)
+</div>
 
-- ==This was marked (highlight)==
-- ^^This was inserted (underline)^^
-- ~~This was deleted (strikethrough)~~
-- H~2~O
-- A^T^A
-- ++ctrl+alt+del++
+## Support Bitferry
 
-## Icons, Emojis
+Bitferry is free and open source. If it is useful to you, please consider supporting its development with a donation.
 
-> Go to [documentation](https://zensical.org/docs/authoring/icons-emojis/)
+<div class="bf-donate-triggers" data-donate-triggers></div>
 
-* :sparkles: `:sparkles:`
-* :rocket: `:rocket:`
-* :tada: `:tada:`
-* :memo: `:memo:`
-* :eyes: `:eyes:`
+<noscript>
+  <p>The donation methods are displayed with JavaScript, which seems to be disabled in your browser.</p>
+</noscript>
 
-## Maths
-
-> Go to [documentation](https://zensical.org/docs/authoring/math/)
-
-$$
-\cos x=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}x^{2k}
-$$
-
-!!! warning "Needs configuration"
-    Note that MathJax is included via a `script` tag on this page and is not
-    configured in the generated default configuration to avoid including it
-    in a pages that do not need it. See the documentation for details on how
-    to configure it on all your pages if they are more Maths-heavy than these
-    simple starter pages.
-
-<script id="MathJax-script" src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [["\\(", "\\)"]],
-      displayMath: [["\\[", "\\]"]],
-      processEscapes: true,
-      processEnvironments: true
-    },
-    options: {
-      ignoreHtmlClass: ".*|",
-      processHtmlClass: "arithmatex"
-    }
-  };
-
-  document$.subscribe(() => {
-    MathJax.startup.output.clearCache()
-    MathJax.typesetClear()
-    MathJax.texReset()
-    MathJax.typesetPromise()
-  })
-</script>
-
-## Task Lists
-
-> Go to [documentation](https://zensical.org/docs/authoring/lists/#using-task-lists)
-
-* [x] Install Zensical
-* [x] Configure `zensical.toml`
-* [x] Write amazing documentation
-* [ ] Deploy anywhere
-
-## Tooltips
-
-> Go to [documentation](https://zensical.org/docs/authoring/tooltips/)
-
-[Hover me][example]
-
-  [example]: https://example.com "I'm a tooltip!"
+[:lucide-arrow-right: All the ways to support](support.md){ .md-button }

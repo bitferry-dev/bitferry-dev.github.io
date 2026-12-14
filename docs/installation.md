@@ -1,10 +1,11 @@
 ---
 icon: lucide/package-plus
+description: Install Bitferry on Linux, Windows, macOS, or from the platform-neutral portable archives.
 ---
 
 # Installation
 
-Bitferry releases binary [packages](https://github.com/bitferry-dev/bitferry/releases/latest) for a number of platforms. The primary development platforms are `linux-x64` and `windows-x64` for which the extensive manual testing is performed on a regular basis. The rest (notably the MacOS) are still built but not tested beyond the automatic smoke tests on CI builds.
+Bitferry releases binary [packages](https://github.com/bitferry-dev/bitferry/releases/latest) for a number of platforms. The primary development platforms are `linux-x64` and `windows-x64` for which the extensive manual testing is performed on a regular basis. The rest (notably macOS) are still built but not tested beyond the automatic smoke tests on CI builds.
 
 === ":material-linux: Linux"
 
@@ -39,10 +40,10 @@ Bitferry releases binary [packages](https://github.com/bitferry-dev/bitferry/rel
     ```
 
     !!! warning "Linux FUSE issue"
-        Certain modern Linux distributions (notably Ubuntu) ship the incompatible FUSE driver prerequisity: AppImage requires FUSE-2 whereas such systems have FUSE-3 installed by default precluding intended operation of AppImage applications.
+        Certain modern Linux distributions (notably Ubuntu) ship the incompatible FUSE driver prerequisite: AppImage requires FUSE-2 whereas such systems have FUSE-3 installed by default precluding intended operation of AppImage applications.
         Consult the distribution documentation on how to enable the FUSE-2 support.
 
-        It it is not an option, Bitferry can still be run from unpacked file tree. Unpack the AppImage payload
+        If it is not an option, Bitferry can still be run from unpacked file tree. Unpack the AppImage payload
 
         ```shell
         ./*.AppImage --appimage-extract
@@ -54,7 +55,7 @@ Bitferry releases binary [packages](https://github.com/bitferry-dev/bitferry/rel
         squashfs-root/AppRun -Vv
         ```
 
-        The extracted package retains the relocatibility of the original AppImage.
+        The extracted package retains the relocatability of the original AppImage.
 
 === ":material-microsoft-windows: Windows"
 
@@ -73,10 +74,10 @@ Bitferry releases binary [packages](https://github.com/bitferry-dev/bitferry/rel
 
 === ":material-apple: macOS"
 
-    Download the MacOS DMG image `bitferry-*-macos-*.dmg` and install Bitferry from it in a usual way.
+    Download the macOS DMG image `bitferry-*-macos-*.dmg` and install Bitferry from it in a usual way.
 
     !!! note "Gatekeeper & unsigned application"
-        The Bitferry applications are not digitally signed and hence might require approvement through Privacy & Security or Terminal.
+        The Bitferry applications are not digitally signed and hence might require approval through Privacy & Security or Terminal.
 
 === ":material-package-variant-closed: Archive"
 

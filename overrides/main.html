@@ -1,0 +1,38 @@
+{#
+  Page additions: a descriptive title for the landing page and the tags used
+  for the link previews in messengers and social networks.
+
+  The landing page keeps its long title in the `headline` front matter key
+  rather than in `title`, so the page header shows the short navigation title.
+#}
+{% extends "base.html" %}
+
+{% block htmltitle %}
+  {% if page is defined and page and page.meta and page.meta.headline %}
+    <title>{{ page.meta.headline | e }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page is defined and page %}
+    {% set meta = page.meta if page.meta else {} %}
+    {% set title = meta.headline | d(meta.title, true) | d(page.title, true) | d(config.site_name, true) %}
+    {% set description = meta.description | d(config.site_description, true) %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config.site_name | e }}">
+    <meta property="og:title" content="{{ title | striptags | e }}">
+    <meta property="og:description" content="{{ description | striptags | e }}">
+    {% if page.canonical_url %}
+      <meta property="og:url" content="{{ page.canonical_url }}">
+    {% endif %}
+    {% if config.site_url %}
+      <meta property="og:image" content="{{ config.site_url }}tasks.png">
+      <meta property="og:image:width" content="1254">
+      <meta property="og:image:height" content="770">
+      <meta name="twitter:card" content="summary_large_image">
+    {% endif %}
+  {% endif %}
+{% endblock %}
