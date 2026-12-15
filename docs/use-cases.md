@@ -12,7 +12,7 @@ Bitferry is built around position-independent volumes and encrypted task routes,
 * Maintain offline, client-side encrypted two-way file synchronization between two offsites
 * Maintain an incremental backup on a portable medium with multiple offsite copies of the repository
 
-## 1. Air-gapped two-way sync via an encrypted portable drive
+## 1. Air-gapped two-way sync via a portable drive carrying encrypted data
 
 Keep two disconnected computers (**Site A** and **Site B**) in two-way sync using a portable drive (USB flash, external SSD, whatever) as a physical "ferry" which is used as both an extra copy of the data and a means of data propagation. Neither computer ever connects to the internet or a cloud server, and the portable drive holds encrypted data and encrypted filenames only—decryption keys and sync state stay on the host machines.
 
@@ -36,8 +36,8 @@ flowchart LR
         F_CRYPT["Encrypted Rclone crypt<br>:ferry:sync<br>(ciphertext only, no keys)"]
     end
 
-    A_DATA <-- "equalize -e<br>(encrypts to drive)" --> F_CRYPT
-    B_DATA <-- "equalize -d<br>(decrypts to host)" --> F_CRYPT
+    A_DATA <-- "equalize <br>(Rclone)" --> F_CRYPT
+    B_DATA <-- "equalize <br>(Rclone)" --> F_CRYPT
 ```
 
 ### How it works in practice
@@ -102,8 +102,8 @@ flowchart TB
     end
 
     P_DATA -- "backup (Restic)" --> U_REPO
-    U_REPO -- "replicate" --> M1_REPO
-    U_REPO -- "replicate" --> M2_REPO
+    U_REPO -- "replicate (Rclone)" --> M1_REPO
+    U_REPO -- "replicate (Rclone)" --> M2_REPO
 ```
 
 ### How it works in practice
