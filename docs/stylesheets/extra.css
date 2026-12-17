@@ -154,11 +154,13 @@
   box-shadow: var(--md-shadow-z2);
 }
 
-.md-typeset .bf-shot img {
+.md-typeset .bf-shot img,
+.md-typeset .bf-shot video {
   display: block;
   width: 100%;
   height: auto;
   border-radius: .2rem;
+  box-shadow: var(--md-shadow-z2);
 }
 
 .md-typeset .bf-shot figcaption {
@@ -415,7 +417,7 @@
   }
 }
 
-/* ------------------------------------------------------- screenshot viewer */
+/* ----------------------------------------------- screenshot & video viewer */
 
 .bf-viewer {
   max-width: calc(100vw - 1.5rem);
@@ -426,11 +428,18 @@
   cursor: zoom-out;
 }
 
+.bf-viewer--video {
+  position: relative;
+  overflow: visible;
+  cursor: default;
+}
+
 .bf-viewer::backdrop {
   background-color: rgb(0 0 0 / .8);
 }
 
-.bf-viewer img {
+.bf-viewer img,
+.bf-viewer video {
   display: block;
   max-width: calc(100vw - 1.5rem);
   max-height: calc(100vh - 1.5rem);
@@ -438,6 +447,32 @@
   height: auto;
   object-fit: contain;
   border-radius: .2rem;
+}
+
+.bf-viewer__close {
+  position: absolute;
+  top: .5rem;
+  inset-inline-end: .5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  color: #fff;
+  background-color: rgb(0 0 0 / .55);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.bf-viewer__close:hover {
+  background-color: rgb(0 0 0 / .8);
+}
+
+.bf-viewer__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .bf-visually-hidden {

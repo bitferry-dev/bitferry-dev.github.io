@@ -20,6 +20,7 @@ nav = [
       { "Command line" = "get-started-cli.md" },
     ] },
   ] },
+  { "Tutorials" = "tutorials.md" },
   { "Learn" = [
     { "Why Bitferry?" = "why-bitferry.md" },
     { "Use cases" = "use-cases.md" },

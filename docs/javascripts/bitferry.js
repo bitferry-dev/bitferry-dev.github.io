@@ -400,31 +400,69 @@
     }
   }
 
-  // ----------------------------------------------------------- screenshot
+  // --------------------------------------------------- screenshot & video
 
   let viewer = null;
 
+  function mediaViewer() {
+    if (viewer) return viewer;
+    viewer = element("dialog", "bf-viewer");
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer || !viewer.classList.contains("bf-viewer--video")) {
+        viewer.close();
+      }
+    });
+    viewer.addEventListener("close", () => {
+      const video = viewer.querySelector("video");
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+      viewer.replaceChildren();
+    });
+    document.body.appendChild(viewer);
+    return viewer;
+  }
+
   document.addEventListener("click", (event) => {
     const zoom = event.target.closest(".bf-shot__zoom");
-    // Without the <dialog> element the image simply opens on its own
-    if (!zoom || !dialogs()) return;
+    const play = event.target.closest(".bf-video__play");
+    const trigger = zoom || play;
+    // Without the <dialog> element the media simply opens on its own
+    if (!trigger || !dialogs()) return;
     event.preventDefault();
-    if (!viewer) {
-      viewer = element("dialog", "bf-viewer");
-      viewer.addEventListener("click", () => viewer.close());
-      document.body.appendChild(viewer);
+    const popup = mediaViewer();
+    if (zoom) {
+      popup.classList.remove("bf-viewer--video");
+      const image = new Image();
+      image.src = zoom.href;
+      image.alt = zoom.querySelector("img")?.alt || zoom.dataset.alt || "";
+      popup.replaceChildren(image);
+    } else {
+      popup.classList.add("bf-viewer--video");
+      const video = element("video");
+      video.src = play.href;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      if (play.dataset.title) video.setAttribute("aria-label", play.dataset.title);
+      const close = element("button", "bf-viewer__close");
+      close.type = "button";
+      close.setAttribute("aria-label", "Close");
+      close.innerHTML = icon("x");
+      close.addEventListener("click", () => popup.close());
+      popup.replaceChildren(close, video);
     }
-    const image = new Image();
-    image.src = zoom.href;
-    image.alt = zoom.querySelector("img")?.alt || zoom.dataset.alt || "";
-    viewer.replaceChildren(image);
-    viewer.showModal();
+    popup.showModal();
   });
 
   // ---------------------------------------------------------------- setup
 
   const setup = () => {
     if (dialog?.open) dialog.close();
+    if (viewer?.open) viewer.close();
     renderDonationTriggers();
     updateRelease();
   };
