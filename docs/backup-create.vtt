@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00.000 --> 00:04.070
+Let's create a file backup task in a pristine system
+
+00:04.070 --> 00:07.407
+We're about to back the home folder up
+
+00:07.407 --> 00:09.709
+With the backup repository to reside in the USB drive
+
+00:09.709 --> 00:12.378
+Firstly we need to create the volumes
+
+00:12.379 --> 00:15.382
+The volumes are the special files wich contain the information about tasks
+
+00:15.382 --> 00:18.618
+First create a user's home folder's volume
+
+00:18.618 --> 00:24.057
+Next create the external drive's volume
+
+00:24.057 --> 00:28.061
+Now it's time to create a backup task with source and destination endpoints residing the newly created volumes
+
+00:28.061 --> 00:31.431
+We use a new task wizard to simplify things
+
+00:31.464 --> 00:35.301
+Let's create a Reestic-backed incremental backup task
+
+00:35.301 --> 00:39.806
+Select home directory as a backup source
+
+00:41.941 --> 00:45.812
+Next create a Restic repository to backup to
+
+00:45.812 --> 00:50.884
+The backup is to reside in the USB drive we've just placed Bitferry volume onto
+
+00:58.958 --> 01:02.595
+Specify the mandatory password since the Restic repository is always encrypted
+
+01:02.762 --> 01:06.199
+Leave the task auto-executable as per default
+
+01:06.199 --> 01:09.402
+Commit the task creation
+
+01:09.436 --> 01:12.439
+Switch to simulation mode to see if the task is OK
+
+01:12.472 --> 01:17.644
+Execute a simulated backup run
+
+01:18.978 --> 01:22.749
+Since everything's OK, rig for actual backup
+
+01:22.749 --> 01:27.654
+Now it's the backup time
+
+01:30.957 --> 01:35.428
+Note the task is so far intact since both source and destination are detected
+
+01:35.428 --> 01:38.865
+Now let's eject the removable drive
+
+01:38.865 --> 01:42.702
+As a result, task's state turns stale due to its destination volume gone offline
+
+01:42.702 --> 01:46.672
+Now let's plug the USB drive back in
+
+01:49.742 --> 01:53.847
+One can see the task is back to intact state as its destination is now online
+
+01:53.847 --> 01:58.552
+Thats it, the backup is back executable
